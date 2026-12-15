@@ -199,13 +199,13 @@ data:
   isVerificationFile: false
   path: Convolution/subset.hpp
   requiredBy:
-  - Math/hafnian.hpp
   - Graph/chromaticpoly.hpp
+  - Math/hafnian.hpp
   timestamp: '2026-10-15 23:15:41+09:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
-  - Verify/LC_hafnian_of_matrix.test.cpp
   - Verify/LC_subset_convolution.test.cpp
+  - Verify/LC_hafnian_of_matrix.test.cpp
 documentation_of: Convolution/subset.hpp
 layout: document
 redirect_from:

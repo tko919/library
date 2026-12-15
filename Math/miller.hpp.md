@@ -5,7 +5,7 @@ data:
   - icon: ':warning:'
     path: Algorithm/wildcardpatternmatching.hpp
     title: Wildcard Pattern Matching
-  - icon: ':x:'
+  - icon: ':question:'
     path: Convolution/arbitrary.hpp
     title: Arbitrary Mod Convolution
   - icon: ':x:'
@@ -48,7 +48,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Verify/LC_convolution_mod.test.cpp
     title: Verify/LC_convolution_mod.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_convolution_mod_1000000007.test.cpp
     title: Verify/LC_convolution_mod_1000000007.test.cpp
   - icon: ':heavy_check_mark:'
@@ -57,10 +57,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: Verify/LC_discrete_logarithm_mod.test.cpp
     title: Verify/LC_discrete_logarithm_mod.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Verify/LC_exp_of_formal_power_series.test.cpp
     title: Verify/LC_exp_of_formal_power_series.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Verify/LC_factorize.test.cpp
     title: Verify/LC_factorize.test.cpp
   - icon: ':x:'
@@ -191,49 +191,49 @@ data:
   isVerificationFile: false
   path: Math/miller.hpp
   requiredBy:
-  - Math/pollard.hpp
-  - Math/binomquery.hpp
-  - Math/pisano.hpp
-  - Math/modfast.hpp
-  - Math/bigint.hpp
-  - Math/twosquare.hpp
-  - Math/primitive.hpp
-  - Algorithm/wildcardpatternmatching.hpp
-  - Convolution/multivariatecyclic.hpp
-  - Convolution/ntt.hpp
   - Convolution/arbitrary.hpp
   - Convolution/multivariate.hpp
+  - Convolution/multivariatecyclic.hpp
+  - Convolution/ntt.hpp
+  - Math/binomquery.hpp
+  - Math/pollard.hpp
+  - Math/twosquare.hpp
+  - Math/pisano.hpp
+  - Math/bigint.hpp
+  - Math/modfast.hpp
+  - Math/primitive.hpp
+  - Algorithm/wildcardpatternmatching.hpp
   timestamp: '2023-06-14 14:20:49+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - Verify/LC_convolution_mod.test.cpp
-  - Verify/LC_inv_of_formal_power_series.test.cpp
-  - Verify/LC_many_factorials.test.cpp
-  - Verify/LC_factorize.test.cpp
   - Verify/LC_pow_of_formal_power_series.test.cpp
-  - Verify/LC_sparse_matrix_det.test.cpp
-  - Verify/LC_multivariate_convolution.test.cpp
-  - Verify/LC_multivariate_convolution_cyclic.test.cpp
-  - Verify/LC_multipoint_evaluation.test.cpp
-  - Verify/LC_binomial_coefficient.test.cpp
-  - Verify/YUKI_2097.test.cpp
-  - Verify/LC_bernoulli_number.test.cpp
-  - Verify/YUKI_310.test.cpp
-  - Verify/LC_discrete_logarithm_mod.test.cpp
-  - Verify/YUKI_1112.test.cpp
-  - Verify/LC_polynomial_interpolation.test.cpp
-  - Verify/LC_convolution_mod_1000000007.test.cpp
-  - Verify/LC_shift_of_sampling_points_of_polynomial.test.cpp
-  - Verify/LC_exp_of_formal_power_series.test.cpp
   - Verify/LC_convolution_mod_2.test.cpp
-  - Verify/LC_partition_function.test.cpp
-  - Verify/LC_product_of_polynomial_sequence.test.cpp
-  - Verify/LC_polynomial_taylor_shift.test.cpp
-  - Verify/LC_stirling_number_of_the_second_kind.test.cpp
+  - Verify/LC_inv_of_formal_power_series.test.cpp
+  - Verify/LC_convolution_mod_1000000007.test.cpp
   - Verify/LC_log_of_formal_power_series.test.cpp
   - Verify/LC_kth_term_of_linearly_recurrent_sequence.test.cpp
-  - Verify/LC_stirling_number_of_the_first_kind.test.cpp
+  - Verify/YUKI_1112.test.cpp
+  - Verify/LC_many_factorials.test.cpp
+  - Verify/LC_stirling_number_of_the_second_kind.test.cpp
+  - Verify/YUKI_2097.test.cpp
+  - Verify/LC_polynomial_taylor_shift.test.cpp
+  - Verify/LC_exp_of_formal_power_series.test.cpp
+  - Verify/LC_partition_function.test.cpp
+  - Verify/LC_multipoint_evaluation.test.cpp
+  - Verify/LC_convolution_mod.test.cpp
+  - Verify/LC_discrete_logarithm_mod.test.cpp
+  - Verify/LC_multivariate_convolution.test.cpp
+  - Verify/LC_sparse_matrix_det.test.cpp
+  - Verify/LC_factorize.test.cpp
+  - Verify/LC_polynomial_interpolation.test.cpp
   - Verify/YUKI_1080.test.cpp
+  - Verify/LC_binomial_coefficient.test.cpp
+  - Verify/LC_bernoulli_number.test.cpp
+  - Verify/LC_product_of_polynomial_sequence.test.cpp
+  - Verify/LC_multivariate_convolution_cyclic.test.cpp
+  - Verify/LC_shift_of_sampling_points_of_polynomial.test.cpp
+  - Verify/YUKI_310.test.cpp
+  - Verify/LC_stirling_number_of_the_first_kind.test.cpp
 documentation_of: Math/miller.hpp
 layout: document
 redirect_from:

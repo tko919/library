@@ -128,8 +128,8 @@ data:
   timestamp: '2026-10-28 08:02:01+09:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
-  - Verify/LC_sum_of_totient_function.test.cpp
   - Verify/LC_sum_of_multiplicative_function.test.cpp
+  - Verify/LC_sum_of_totient_function.test.cpp
 documentation_of: Math/dirichlet.hpp
 layout: document
 redirect_from:

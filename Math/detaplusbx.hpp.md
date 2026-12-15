@@ -109,25 +109,39 @@ data:
     \ es;\r\n}\r\nvector<pair<int, int>> genTree(int n) {\r\n    vector<pair<int,\
     \ int>> es;\r\n    rep(i, 1, n) es.push_back({get(i - 1), i});\r\n    relabel(n,\
     \ es);\r\n    return es;\r\n}\r\n}; // namespace Random\r\n\r\n/**\r\n * @brief\
-    \ Random\r\n */\n#line 5 \"Math/detaplusbx.hpp\"\n\ntemplate<typename T>vector<T>\
-    \ detApBx(Matrix<T> a,Matrix<T> b){\n    Random gen;\n    int n=a.h;\n    vector<T>\
-    \ f(n+1);\n    T ran=gen.get();\n    rep(i,0,n)rep(j,0,n)a[i][j]-=b[i][j]*ran;\n\
-    \    auto ainv=a.inv();\n    if(a.det==0)return f;\n    b*=ainv;\n    rep(i,0,n)rep(j,0,n)b[i][j]=-b[i][j];\n\
-    \    f=CharPoly(b);\n    reverse(ALL(f));\n    for(auto& x:f)x*=a.det;\n    vector\
-    \ C(n+1,vector<T>(n+1));\n    vector<T> pw(n+1,1);\n    rep(i,0,n+1){\n      \
-    \  if(i)pw[i]=pw[i-1]*ran;\n        C[i][0]=C[i][i]=1;\n        rep(j,1,i)C[i][j]=C[i-1][j-1]+C[i-1][j];\n\
-    \    }\n    vector<T> ret(n+1);\n    rep(i,0,n+1)rep(j,0,i+1)ret[j]+=f[i]*C[i][j]*pw[i-j];\n\
-    \    return ret;\n}\n\n/**\n * @brief $\\det(A+Bx)$\n*/\n"
+    \ Random\r\n */\n#line 5 \"Math/detaplusbx.hpp\"\n\ntemplate <typename T> vector<T>\
+    \ detApBx(Matrix<T> a, Matrix<T> b) {\n    int n = a.h;\n    Matrix<T> ainv;\n\
+    \    T ran, det;\n    bool found = false;\n\n    rep(r, 0, n + 1) {\n        auto\
+    \ mat = a;\n        T x = T(r);\n        rep(i, 0, n) rep(j, 0, n) mat[i][j] -=\
+    \ b[i][j] * x;\n        auto cop = mat;\n        cop.gauss();\n        if (cop.det\
+    \ == 0)\n            continue;\n        auto inv = mat.inv();\n        ran = x;\n\
+    \        det = mat.det;\n        ainv = inv;\n        found = true;\n        break;\n\
+    \    }\n    if (!found)\n        return vector<T>(n + 1, 0);\n\n    b *= ainv;\n\
+    \    rep(i, 0, n) rep(j, 0, n) b[i][j] = -b[i][j];\n    auto f = CharPoly(b);\n\
+    \    reverse(ALL(f));\n    for (auto &x : f)\n        x *= det;\n    vector C(n\
+    \ + 1, vector<T>(n + 1));\n    vector<T> pw(n + 1, 1);\n    rep(i, 0, n + 1) {\n\
+    \        if (i)\n            pw[i] = pw[i - 1] * ran;\n\n        C[i][0] = C[i][i]\
+    \ = 1;\n        rep(j, 1, i) C[i][j] = C[i - 1][j - 1] + C[i - 1][j];\n    }\n\
+    \    vector<T> ret(n + 1);\n    rep(i, 0, n + 1) rep(j, 0, i + 1) ret[j] += f[i]\
+    \ * C[i][j] * pw[i - j];\n    return ret;\n}\n\n/**\n * @brief $\\det(A+Bx)$\n\
+    \ */\n"
   code: "#pragma once\n#include \"Math/matrix.hpp\"\n#include \"Math/charpoly.hpp\"\
-    \n#include \"Utility/random.hpp\"\n\ntemplate<typename T>vector<T> detApBx(Matrix<T>\
-    \ a,Matrix<T> b){\n    Random gen;\n    int n=a.h;\n    vector<T> f(n+1);\n  \
-    \  T ran=gen.get();\n    rep(i,0,n)rep(j,0,n)a[i][j]-=b[i][j]*ran;\n    auto ainv=a.inv();\n\
-    \    if(a.det==0)return f;\n    b*=ainv;\n    rep(i,0,n)rep(j,0,n)b[i][j]=-b[i][j];\n\
-    \    f=CharPoly(b);\n    reverse(ALL(f));\n    for(auto& x:f)x*=a.det;\n    vector\
-    \ C(n+1,vector<T>(n+1));\n    vector<T> pw(n+1,1);\n    rep(i,0,n+1){\n      \
-    \  if(i)pw[i]=pw[i-1]*ran;\n        C[i][0]=C[i][i]=1;\n        rep(j,1,i)C[i][j]=C[i-1][j-1]+C[i-1][j];\n\
-    \    }\n    vector<T> ret(n+1);\n    rep(i,0,n+1)rep(j,0,i+1)ret[j]+=f[i]*C[i][j]*pw[i-j];\n\
-    \    return ret;\n}\n\n/**\n * @brief $\\det(A+Bx)$\n*/"
+    \n#include \"Utility/random.hpp\"\n\ntemplate <typename T> vector<T> detApBx(Matrix<T>\
+    \ a, Matrix<T> b) {\n    int n = a.h;\n    Matrix<T> ainv;\n    T ran, det;\n\
+    \    bool found = false;\n\n    rep(r, 0, n + 1) {\n        auto mat = a;\n  \
+    \      T x = T(r);\n        rep(i, 0, n) rep(j, 0, n) mat[i][j] -= b[i][j] * x;\n\
+    \        auto cop = mat;\n        cop.gauss();\n        if (cop.det == 0)\n  \
+    \          continue;\n        auto inv = mat.inv();\n        ran = x;\n      \
+    \  det = mat.det;\n        ainv = inv;\n        found = true;\n        break;\n\
+    \    }\n    if (!found)\n        return vector<T>(n + 1, 0);\n\n    b *= ainv;\n\
+    \    rep(i, 0, n) rep(j, 0, n) b[i][j] = -b[i][j];\n    auto f = CharPoly(b);\n\
+    \    reverse(ALL(f));\n    for (auto &x : f)\n        x *= det;\n    vector C(n\
+    \ + 1, vector<T>(n + 1));\n    vector<T> pw(n + 1, 1);\n    rep(i, 0, n + 1) {\n\
+    \        if (i)\n            pw[i] = pw[i - 1] * ran;\n\n        C[i][0] = C[i][i]\
+    \ = 1;\n        rep(j, 1, i) C[i][j] = C[i - 1][j - 1] + C[i - 1][j];\n    }\n\
+    \    vector<T> ret(n + 1);\n    rep(i, 0, n + 1) rep(j, 0, i + 1) ret[j] += f[i]\
+    \ * C[i][j] * pw[i - j];\n    return ret;\n}\n\n/**\n * @brief $\\det(A+Bx)$\n\
+    \ */"
   dependsOn:
   - Math/matrix.hpp
   - Math/charpoly.hpp
@@ -135,7 +149,7 @@ data:
   isVerificationFile: false
   path: Math/detaplusbx.hpp
   requiredBy: []
-  timestamp: '2026-01-30 05:37:33+09:00'
+  timestamp: '2026-12-16 01:10:41+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: Math/detaplusbx.hpp

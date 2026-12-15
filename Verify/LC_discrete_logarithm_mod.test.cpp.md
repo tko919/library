@@ -33,79 +33,79 @@ data:
     \ \"https://judge.yosupo.jp/problem/discrete_logarithm_mod\"\r\n\r\n#line 1 \"\
     Template/template.hpp\"\n#include <bits/stdc++.h>\r\nusing namespace std;\r\n\r\
     \n#define rep(i, a, b) for (int i = (int)(a); i < (int)(b); i++)\r\n#define rrep(i,\
-    \ a, b) for (int i = (int)(b)-1; i >= (int)(a); i--)\r\n#define ALL(v) (v).begin(),\
+    \ a, b) for (int i = (int)(b) - 1; i >= (int)(a); i--)\r\n#define ALL(v) (v).begin(),\
     \ (v).end()\r\n#define UNIQUE(v) sort(ALL(v)), (v).erase(unique(ALL(v)), (v).end())\r\
     \n#define SZ(v) (int)v.size()\r\n#define MIN(v) *min_element(ALL(v))\r\n#define\
     \ MAX(v) *max_element(ALL(v))\r\n#define LB(v, x) int(lower_bound(ALL(v), (x))\
     \ - (v).begin())\r\n#define UB(v, x) int(upper_bound(ALL(v), (x)) - (v).begin())\r\
     \n\r\nusing uint = unsigned int;\r\nusing ll = long long int;\r\nusing ull = unsigned\
-    \ long long;\r\nusing i128 = __int128_t;\r\nusing u128 = __uint128_t;\r\nconst\
-    \ int inf = 0x3fffffff;\r\nconst ll INF = 0x1fffffffffffffff;\r\n\r\ntemplate\
-    \ <typename T, typename S = T> S SUM(const vector<T> &a) {\r\n    return accumulate(ALL(a),\
-    \ S(0));\r\n}\r\ntemplate <typename S, typename T = S> S POW(S a, T b) {\r\n \
-    \   S ret = 1, base = a;\r\n    for (;;) {\r\n        if (b & 1)\r\n         \
-    \   ret *= base;\r\n        b >>= 1;\r\n        if (b == 0)\r\n            break;\r\
-    \n        base *= base;\r\n    }\r\n    return ret;\r\n}\r\ntemplate <typename\
-    \ T> inline bool chmax(T &a, T b) {\r\n    if (a < b) {\r\n        a = b;\r\n\
-    \        return 1;\r\n    }\r\n    return 0;\r\n}\r\ntemplate <typename T> inline\
-    \ bool chmin(T &a, T b) {\r\n    if (a > b) {\r\n        a = b;\r\n        return\
-    \ 1;\r\n    }\r\n    return 0;\r\n}\r\ntemplate <typename T, typename U> T ceil(T\
-    \ x, U y) {\r\n    assert(y != 0);\r\n    if (y < 0)\r\n        x = -x, y = -y;\r\
-    \n    return (x > 0 ? (x + y - 1) / y : x / y);\r\n}\r\ntemplate <typename T,\
-    \ typename U> T floor(T x, U y) {\r\n    assert(y != 0);\r\n    if (y < 0)\r\n\
-    \        x = -x, y = -y;\r\n    return (x > 0 ? x / y : (x - y + 1) / y);\r\n\
-    }\r\ntemplate <typename T> int popcnt(T x) {\r\n    return __builtin_popcountll(x);\r\
-    \n}\r\ntemplate <typename T> int topbit(T x) {\r\n    return (x == 0 ? -1 : 63\
-    \ - __builtin_clzll(x));\r\n}\r\ntemplate <typename T> int lowbit(T x) {\r\n \
-    \   return (x == 0 ? -1 : __builtin_ctzll(x));\r\n}\r\n\r\ntemplate <class T,\
-    \ class U>\r\nostream &operator<<(ostream &os, const pair<T, U> &p) {\r\n    os\
-    \ << \"P(\" << p.first << \", \" << p.second << \")\";\r\n    return os;\r\n}\r\
-    \ntemplate <typename T> ostream &operator<<(ostream &os, const vector<T> &vec)\
-    \ {\r\n    os << \"{\";\r\n    for (int i = 0; i < vec.size(); i++) {\r\n    \
-    \    os << vec[i] << (i + 1 == vec.size() ? \"\" : \", \");\r\n    }\r\n    os\
-    \ << \"}\";\r\n    return os;\r\n}\r\ntemplate <typename T, typename U>\r\nostream\
-    \ &operator<<(ostream &os, const map<T, U> &map_var) {\r\n    os << \"{\";\r\n\
-    \    for (auto itr = map_var.begin(); itr != map_var.end(); itr++) {\r\n     \
-    \   os << \"(\" << itr->first << \", \" << itr->second << \")\";\r\n        itr++;\r\
-    \n        if (itr != map_var.end())\r\n            os << \", \";\r\n        itr--;\r\
-    \n    }\r\n    os << \"}\";\r\n    return os;\r\n}\r\ntemplate <typename T> ostream\
-    \ &operator<<(ostream &os, const set<T> &set_var) {\r\n    os << \"{\";\r\n  \
-    \  for (auto itr = set_var.begin(); itr != set_var.end(); itr++) {\r\n       \
-    \ os << *itr;\r\n        ++itr;\r\n        if (itr != set_var.end())\r\n     \
-    \       os << \", \";\r\n        itr--;\r\n    }\r\n    os << \"}\";\r\n    return\
-    \ os;\r\n}\r\n#ifdef LOCAL\r\n#define debug 1\r\n#define show(...) _show(0, #__VA_ARGS__,\
-    \ __VA_ARGS__)\r\n#else\r\n#define debug 0\r\n#define show(...) true\r\n#endif\r\
-    \ntemplate <typename T> void _show(int i, T name) {\r\n    cerr << '\\n';\r\n\
-    }\r\ntemplate <typename T1, typename T2, typename... T3>\r\nvoid _show(int i,\
-    \ const T1 &a, const T2 &b, const T3 &...c) {\r\n    for (; a[i] != ',' && a[i]\
-    \ != '\\0'; i++)\r\n        cerr << a[i];\r\n    cerr << \":\" << b << \" \";\r\
-    \n    _show(i + 1, a, c...);\r\n}\n#line 2 \"Math/fastdiv.hpp\"\n\nstruct FastDiv\
-    \ {\n    using u64 = uint64_t;\n    using u128 = __uint128_t;\n    constexpr FastDiv()\
-    \ : m(), s(), x() {}\n    constexpr FastDiv(int _m)\n        : m(_m), s(__lg(m\
-    \ - 1)), x(((u128(1) << (s + 64)) + m - 1) / m) {}\n    constexpr int get() {\n\
-    \        return m;\n    }\n    constexpr friend u64 operator/(u64 n, const FastDiv\
-    \ &d) {\n        return (u128(n) * d.x >> d.s) >> 64;\n    }\n    constexpr friend\
-    \ int operator%(u64 n, const FastDiv &d) {\n        return n - n / d * d.m;\n\
-    \    }\n    constexpr pair<u64, int> divmod(u64 n) const {\n        u64 q = n\
-    \ / (*this);\n        return {q, n - q * m};\n    }\n    int m, s;\n    u64 x;\n\
-    };\n\nstruct FastDiv64 {\n    using u64 = uint64_t;\n    using u128 = __uint128_t;\n\
-    \    u128 mod, mh, ml;\n    explicit FastDiv64(u64 mod = 1) : mod(mod) {\n   \
-    \     u128 m = u128(-1) / mod;\n        if (m * mod + mod == u128(0))\n      \
-    \      ++m;\n        mh = m >> 64;\n        ml = m & u64(-1);\n    }\n    u64\
-    \ umod() const {\n        return mod;\n    }\n    u64 modulo(u128 x) {\n     \
-    \   u128 z = (x & u64(-1)) * ml;\n        z = (x & u64(-1)) * mh + (x >> 64) *\
-    \ ml + (z >> 64);\n        z = (x >> 64) * mh + (z >> 64);\n        x -= z * mod;\n\
-    \        return x < mod ? x : x - mod;\n    }\n    u64 mul(u64 a, u64 b) {\n \
-    \       return modulo(u128(a) * b);\n    }\n};\n\n/**\n * @brief Fast Division\n\
-    \ */\n#line 2 \"Math/miller.hpp\"\n\r\nstruct m64 {\r\n    using i64 = int64_t;\r\
-    \n    using u64 = uint64_t;\r\n    using u128 = __uint128_t;\r\n\r\n    static\
-    \ u64 mod;\r\n    static u64 r;\r\n    static u64 n2;\r\n\r\n    static u64 get_r()\
-    \ {\r\n        u64 ret = mod;\r\n        rep(_,0,5) ret *= 2 - mod * ret;\r\n\
-    \        return ret;\r\n    }\r\n\r\n    static void set_mod(u64 m) {\r\n    \
-    \    assert(m < (1LL << 62));\r\n        assert((m & 1) == 1);\r\n        mod\
-    \ = m;\r\n        n2 = -u128(m) % m;\r\n        r = get_r();\r\n        assert(r\
-    \ * mod == 1);\r\n    }\r\n    static u64 get_mod() { return mod; }\r\n\r\n  \
-    \  u64 a;\r\n    m64() : a(0) {}\r\n    m64(const int64_t &b) : a(reduce((u128(b)\
+    \ long long;\r\nusing ld = long double;\r\nusing i128 = __int128_t;\r\nusing u128\
+    \ = __uint128_t;\r\nconst int inf = 0x3fffffff;\r\nconst ll INF = 0x1fffffffffffffff;\r\
+    \n\r\ntemplate <typename T, typename S = T> S SUM(const vector<T> &a) {\r\n  \
+    \  return accumulate(ALL(a), S(0));\r\n}\r\ntemplate <typename S, typename T =\
+    \ S> S POW(S a, T b) {\r\n    S ret = 1, base = a;\r\n    for (;;) {\r\n     \
+    \   if (b & 1)\r\n            ret *= base;\r\n        b >>= 1;\r\n        if (b\
+    \ == 0)\r\n            break;\r\n        base *= base;\r\n    }\r\n    return\
+    \ ret;\r\n}\r\ntemplate <typename T> inline bool chmax(T &a, T b) {\r\n    if\
+    \ (a < b) {\r\n        a = b;\r\n        return 1;\r\n    }\r\n    return 0;\r\
+    \n}\r\ntemplate <typename T> inline bool chmin(T &a, T b) {\r\n    if (a > b)\
+    \ {\r\n        a = b;\r\n        return 1;\r\n    }\r\n    return 0;\r\n}\r\n\
+    template <typename T, typename U> T ceil(T x, U y) {\r\n    assert(y != 0);\r\n\
+    \    if (y < 0)\r\n        x = -x, y = -y;\r\n    return (x > 0 ? (x + y - 1)\
+    \ / y : x / y);\r\n}\r\ntemplate <typename T, typename U> T floor(T x, U y) {\r\
+    \n    assert(y != 0);\r\n    if (y < 0)\r\n        x = -x, y = -y;\r\n    return\
+    \ (x > 0 ? x / y : (x - y + 1) / y);\r\n}\r\ntemplate <typename T> int popcnt(T\
+    \ x) {\r\n    return __builtin_popcountll(x);\r\n}\r\ntemplate <typename T> int\
+    \ topbit(T x) {\r\n    return (x == 0 ? -1 : 63 - __builtin_clzll(x));\r\n}\r\n\
+    template <typename T> int lowbit(T x) {\r\n    return (x == 0 ? -1 : __builtin_ctzll(x));\r\
+    \n}\r\n\r\ntemplate <class T, class U>\r\nostream &operator<<(ostream &os, const\
+    \ pair<T, U> &p) {\r\n    os << \"P(\" << p.first << \", \" << p.second << \"\
+    )\";\r\n    return os;\r\n}\r\ntemplate <typename T> ostream &operator<<(ostream\
+    \ &os, const vector<T> &vec) {\r\n    os << \"{\";\r\n    for (int i = 0; i <\
+    \ vec.size(); i++) {\r\n        os << vec[i] << (i + 1 == vec.size() ? \"\" :\
+    \ \", \");\r\n    }\r\n    os << \"}\";\r\n    return os;\r\n}\r\ntemplate <typename\
+    \ T, typename U>\r\nostream &operator<<(ostream &os, const map<T, U> &map_var)\
+    \ {\r\n    os << \"{\";\r\n    for (auto itr = map_var.begin(); itr != map_var.end();\
+    \ itr++) {\r\n        os << \"(\" << itr->first << \", \" << itr->second << \"\
+    )\";\r\n        itr++;\r\n        if (itr != map_var.end())\r\n            os\
+    \ << \", \";\r\n        itr--;\r\n    }\r\n    os << \"}\";\r\n    return os;\r\
+    \n}\r\ntemplate <typename T> ostream &operator<<(ostream &os, const set<T> &set_var)\
+    \ {\r\n    os << \"{\";\r\n    for (auto itr = set_var.begin(); itr != set_var.end();\
+    \ itr++) {\r\n        os << *itr;\r\n        ++itr;\r\n        if (itr != set_var.end())\r\
+    \n            os << \", \";\r\n        itr--;\r\n    }\r\n    os << \"}\";\r\n\
+    \    return os;\r\n}\r\n#ifdef LOCAL\r\n#define debug 1\r\n#define show(...) _show(0,\
+    \ #__VA_ARGS__, __VA_ARGS__)\r\n#else\r\n#define debug 0\r\n#define show(...)\
+    \ true\r\n#endif\r\ntemplate <typename T> void _show(int i, T name) {\r\n    cerr\
+    \ << '\\n';\r\n}\r\ntemplate <typename T1, typename T2, typename... T3>\r\nvoid\
+    \ _show(int i, const T1 &a, const T2 &b, const T3 &...c) {\r\n    for (; a[i]\
+    \ != ',' && a[i] != '\\0'; i++)\r\n        cerr << a[i];\r\n    cerr << \":\"\
+    \ << b << \" \";\r\n    _show(i + 1, a, c...);\r\n}\n#line 2 \"Math/fastdiv.hpp\"\
+    \n\nstruct FastDiv {\n    using u64 = uint64_t;\n    using u128 = __uint128_t;\n\
+    \    constexpr FastDiv() : m(), s(), x() {}\n    constexpr FastDiv(int _m)\n \
+    \       : m(_m), s(__lg(m - 1)), x(((u128(1) << (s + 64)) + m - 1) / m) {}\n \
+    \   constexpr int get() {\n        return m;\n    }\n    constexpr friend u64\
+    \ operator/(u64 n, const FastDiv &d) {\n        return (u128(n) * d.x >> d.s)\
+    \ >> 64;\n    }\n    constexpr friend int operator%(u64 n, const FastDiv &d) {\n\
+    \        return n - n / d * d.m;\n    }\n    constexpr pair<u64, int> divmod(u64\
+    \ n) const {\n        u64 q = n / (*this);\n        return {q, n - q * m};\n \
+    \   }\n    int m, s;\n    u64 x;\n};\n\nstruct FastDiv64 {\n    using u64 = uint64_t;\n\
+    \    using u128 = __uint128_t;\n    u128 mod, mh, ml;\n    explicit FastDiv64(u64\
+    \ mod = 1) : mod(mod) {\n        u128 m = u128(-1) / mod;\n        if (m * mod\
+    \ + mod == u128(0))\n            ++m;\n        mh = m >> 64;\n        ml = m &\
+    \ u64(-1);\n    }\n    u64 umod() const {\n        return mod;\n    }\n    u64\
+    \ modulo(u128 x) {\n        u128 z = (x & u64(-1)) * ml;\n        z = (x & u64(-1))\
+    \ * mh + (x >> 64) * ml + (z >> 64);\n        z = (x >> 64) * mh + (z >> 64);\n\
+    \        x -= z * mod;\n        return x < mod ? x : x - mod;\n    }\n    u64\
+    \ mul(u64 a, u64 b) {\n        return modulo(u128(a) * b);\n    }\n};\n\n/**\n\
+    \ * @brief Fast Division\n */\n#line 2 \"Math/miller.hpp\"\n\r\nstruct m64 {\r\
+    \n    using i64 = int64_t;\r\n    using u64 = uint64_t;\r\n    using u128 = __uint128_t;\r\
+    \n\r\n    static u64 mod;\r\n    static u64 r;\r\n    static u64 n2;\r\n\r\n \
+    \   static u64 get_r() {\r\n        u64 ret = mod;\r\n        rep(_,0,5) ret *=\
+    \ 2 - mod * ret;\r\n        return ret;\r\n    }\r\n\r\n    static void set_mod(u64\
+    \ m) {\r\n        assert(m < (1LL << 62));\r\n        assert((m & 1) == 1);\r\n\
+    \        mod = m;\r\n        n2 = -u128(m) % m;\r\n        r = get_r();\r\n  \
+    \      assert(r * mod == 1);\r\n    }\r\n    static u64 get_mod() { return mod;\
+    \ }\r\n\r\n    u64 a;\r\n    m64() : a(0) {}\r\n    m64(const int64_t &b) : a(reduce((u128(b)\
     \ + mod) * n2)){};\r\n\r\n    static u64 reduce(const u128 &b) {\r\n        return\
     \ (b + u128(u64(b) * u64(-r)) * mod) >> 64;\r\n    }\r\n    u64 get() const {\r\
     \n        u64 ret = reduce(a);\r\n        return ret >= mod ? ret - mod : ret;\r\
@@ -280,7 +280,7 @@ data:
   isVerificationFile: true
   path: Verify/LC_discrete_logarithm_mod.test.cpp
   requiredBy: []
-  timestamp: '2026-02-16 06:32:30+09:00'
+  timestamp: '2026-12-16 01:10:41+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: Verify/LC_discrete_logarithm_mod.test.cpp

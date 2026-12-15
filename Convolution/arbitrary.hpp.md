@@ -30,7 +30,7 @@ data:
     path: Math/bigint.hpp
     title: Big Integer(Float)
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_convolution_mod_1000000007.test.cpp
     title: Verify/LC_convolution_mod_1000000007.test.cpp
   - icon: ':x:'
@@ -47,7 +47,7 @@ data:
     title: Verify/YUKI_310.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     document_title: Arbitrary Mod Convolution
     links: []
@@ -424,9 +424,9 @@ data:
     \ &x : b)\r\n        x -= bmi;\r\n    vector<ll> ruia(SZ(a) + 1), ruib(SZ(b) +\
     \ 1);\r\n    rep(i, 0, SZ(a)) ruia[i + 1] = ruia[i] + a[i];\r\n    rep(i, 0, SZ(b))\
     \ ruib[i + 1] = ruib[i] + b[i];\r\n    rep(k, 0, SZ(res)) {\r\n        ll l =\
-    \ max(0, k - SZ(b) + 1), r = min(SZ(a), k + 1);\r\n        res[k] += ll(r - l)\
-    \ * ami * bmi;\r\n        res[k] += ami * (ruib[k - l + 1] - ruib[k - r + 1]);\r\
-    \n        res[k] += bmi * (ruia[r] - ruia[l]);\r\n    }\r\n\r\n    vector<ll>\
+    \ max(0, k - SZ(b) + 1), r = min(SZ(a), k + 1);\r\n        res[k] += T(r - l)\
+    \ * ami * bmi;\r\n        res[k] += T(ami) * (ruib[k - l + 1] - ruib[k - r + 1]);\r\
+    \n        res[k] += T(bmi) * (ruia[r] - ruia[l]);\r\n    }\r\n\r\n    vector<ll>\
     \ vals[3];\r\n    vector<M1> a1(ALL(a)), b1(ALL(b)), c1 = N1.mult(a1, b1);\r\n\
     \    vector<M2> a2(ALL(a)), b2(ALL(b)), c2 = N2.mult(a2, b2);\r\n    vector<M3>\
     \ a3(ALL(a)), b3(ALL(b)), c3 = N3.mult(a3, b3);\r\n    for (M1 x : c1)\r\n   \
@@ -457,8 +457,8 @@ data:
     \ ruia(SZ(a) + 1), ruib(SZ(b) + 1);\r\n    rep(i, 0, SZ(a)) ruia[i + 1] = ruia[i]\
     \ + a[i];\r\n    rep(i, 0, SZ(b)) ruib[i + 1] = ruib[i] + b[i];\r\n    rep(k,\
     \ 0, SZ(res)) {\r\n        ll l = max(0, k - SZ(b) + 1), r = min(SZ(a), k + 1);\r\
-    \n        res[k] += ll(r - l) * ami * bmi;\r\n        res[k] += ami * (ruib[k\
-    \ - l + 1] - ruib[k - r + 1]);\r\n        res[k] += bmi * (ruia[r] - ruia[l]);\r\
+    \n        res[k] += T(r - l) * ami * bmi;\r\n        res[k] += T(ami) * (ruib[k\
+    \ - l + 1] - ruib[k - r + 1]);\r\n        res[k] += T(bmi) * (ruia[r] - ruia[l]);\r\
     \n    }\r\n\r\n    vector<ll> vals[3];\r\n    vector<M1> a1(ALL(a)), b1(ALL(b)),\
     \ c1 = N1.mult(a1, b1);\r\n    vector<M2> a2(ALL(a)), b2(ALL(b)), c2 = N2.mult(a2,\
     \ b2);\r\n    vector<M3> a3(ALL(a)), b3(ALL(b)), c3 = N3.mult(a3, b3);\r\n   \
@@ -486,14 +486,14 @@ data:
   path: Convolution/arbitrary.hpp
   requiredBy:
   - Math/bigint.hpp
-  timestamp: '2026-10-28 08:02:01+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  timestamp: '2026-12-16 01:10:41+09:00'
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - Verify/LC_convolution_mod_1000000007.test.cpp
+  - Verify/YUKI_1112.test.cpp
+  - Verify/YUKI_1080.test.cpp
   - Verify/LC_multivariate_convolution_cyclic.test.cpp
   - Verify/YUKI_310.test.cpp
-  - Verify/YUKI_1112.test.cpp
-  - Verify/LC_convolution_mod_1000000007.test.cpp
-  - Verify/YUKI_1080.test.cpp
 documentation_of: Convolution/arbitrary.hpp
 layout: document
 redirect_from:

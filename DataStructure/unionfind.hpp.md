@@ -50,9 +50,9 @@ data:
   requiredBy:
   - DataStructure/rangeparalleluf.hpp
   - DataStructure/manhattanmst.hpp
-  - Graph/opttoposort.hpp
-  - Graph/euler.hpp
   - Graph/edgecoloring.hpp
+  - Graph/euler.hpp
+  - Graph/opttoposort.hpp
   timestamp: '2022-01-05 16:50:26+09:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:

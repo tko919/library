@@ -6,7 +6,7 @@ data:
     path: Math/bbla.hpp
     title: Black Box Linear Algebra
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Verify/LC_find_linear_recurrence.test.cpp
     title: Verify/LC_find_linear_recurrence.test.cpp
   - icon: ':x:'
@@ -20,7 +20,7 @@ data:
     title: Verify/YUKI_310.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':x:'
   attributes:
     document_title: Berlekamp Massey Algorithm
     links: []
@@ -52,12 +52,12 @@ data:
   requiredBy:
   - Math/bbla.hpp
   timestamp: '2025-04-17 22:07:07+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
+  - Verify/YUKI_1112.test.cpp
   - Verify/LC_find_linear_recurrence.test.cpp
   - Verify/LC_sparse_matrix_det.test.cpp
   - Verify/YUKI_310.test.cpp
-  - Verify/YUKI_1112.test.cpp
 documentation_of: FPS/berlekampmassey.hpp
 layout: document
 redirect_from:

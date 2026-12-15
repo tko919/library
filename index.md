@@ -38,7 +38,7 @@ data:
       title: Wildcard Pattern Matching
   - name: Convolution
     pages:
-    - icon: ':x:'
+    - icon: ':question:'
       path: Convolution/arbitrary.hpp
       title: Arbitrary Mod Convolution
     - icon: ':heavy_check_mark:'
@@ -50,7 +50,7 @@ data:
     - icon: ':x:'
       path: Convolution/divisor.hpp
       title: Divisor Multiple Transform
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: Convolution/fft.hpp
       title: Fast Fourier Transform
     - icon: ':x:'
@@ -148,6 +148,9 @@ data:
     - icon: ':warning:'
       path: DataStructure/rangeunionset.hpp
       title: Range Union Set
+    - icon: ':warning:'
+      path: DataStructure/rangeweightedlis.hpp
+      title: Range Weighted LIS Query
     - icon: ':x:'
       path: DataStructure/rbstset.hpp
       title: Randomized Binary Search Tree (set)
@@ -192,7 +195,7 @@ data:
     - icon: ':x:'
       path: FPS/arbitraryfps.hpp
       title: Formal Power Series (Arbitrary mod)
-    - icon: ':question:'
+    - icon: ':x:'
       path: FPS/berlekampmassey.hpp
       title: Berlekamp Massey Algorithm
     - icon: ':warning:'
@@ -307,7 +310,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Graph/blockcut.hpp
       title: Block Cut Tree
-    - icon: ':question:'
+    - icon: ':x:'
       path: Graph/centroid.hpp
       title: Centroid Decomposition
     - icon: ':heavy_check_mark:'
@@ -337,7 +340,7 @@ data:
     - icon: ':warning:'
       path: Graph/edgecoloring.hpp
       title: Edge Coloring
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: Graph/enumcliques.hpp
       title: Enumerate Cliques
     - icon: ':warning:'
@@ -545,7 +548,7 @@ data:
     - icon: ':warning:'
       path: String/ahocorasick.hpp
       title: Aho-Corasick
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: String/manacher.hpp
       title: Manacher Algorithm
     - icon: ':warning:'
@@ -639,7 +642,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Verify/LC_convolution_mod.test.cpp
       title: Verify/LC_convolution_mod.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Verify/LC_convolution_mod_1000000007.test.cpp
       title: Verify/LC_convolution_mod_1000000007.test.cpp
     - icon: ':heavy_check_mark:'
@@ -669,25 +672,25 @@ data:
     - icon: ':heavy_check_mark:'
       path: Verify/LC_dynamic_tree_vertex_set_path_composite.test.cpp
       title: Verify/LC_dynamic_tree_vertex_set_path_composite.test.cpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: Verify/LC_enumerate_cliques.test.cpp
       title: Verify/LC_enumerate_cliques.test.cpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: Verify/LC_enumerate_palindromes.test.cpp
       title: Verify/LC_enumerate_palindromes.test.cpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: Verify/LC_enumerate_primes.test.cpp
       title: Verify/LC_enumerate_primes.test.cpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: Verify/LC_exp_of_formal_power_series.test.cpp
       title: Verify/LC_exp_of_formal_power_series.test.cpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: Verify/LC_factorize.test.cpp
       title: Verify/LC_factorize.test.cpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: Verify/LC_find_linear_recurrence.test.cpp
       title: Verify/LC_find_linear_recurrence.test.cpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: Verify/LC_frequency_table_of_tree_distance.test.cpp
       title: Verify/LC_frequency_table_of_tree_distance.test.cpp
     - icon: ':x:'
