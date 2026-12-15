@@ -2,7 +2,7 @@
 using namespace std;
 
 #define rep(i, a, b) for (int i = (int)(a); i < (int)(b); i++)
-#define rrep(i, a, b) for (int i = (int)(b)-1; i >= (int)(a); i--)
+#define rrep(i, a, b) for (int i = (int)(b) - 1; i >= (int)(a); i--)
 #define ALL(v) (v).begin(), (v).end()
 #define UNIQUE(v) sort(ALL(v)), (v).erase(unique(ALL(v)), (v).end())
 #define SZ(v) (int)v.size()
@@ -14,6 +14,7 @@ using namespace std;
 using uint = unsigned int;
 using ll = long long int;
 using ull = unsigned long long;
+using ld = long double;
 using i128 = __int128_t;
 using u128 = __uint128_t;
 const int inf = 0x3fffffff;

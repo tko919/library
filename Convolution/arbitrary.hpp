@@ -33,9 +33,9 @@ template <typename T> vector<T> ArbitraryMultll(vector<ll> a, vector<ll> b) {
     rep(i, 0, SZ(b)) ruib[i + 1] = ruib[i] + b[i];
     rep(k, 0, SZ(res)) {
         ll l = max(0, k - SZ(b) + 1), r = min(SZ(a), k + 1);
-        res[k] += ll(r - l) * ami * bmi;
-        res[k] += ami * (ruib[k - l + 1] - ruib[k - r + 1]);
-        res[k] += bmi * (ruia[r] - ruia[l]);
+        res[k] += T(r - l) * ami * bmi;
+        res[k] += T(ami) * (ruib[k - l + 1] - ruib[k - r + 1]);
+        res[k] += T(bmi) * (ruia[r] - ruia[l]);
     }
 
     vector<ll> vals[3];
