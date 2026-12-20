@@ -5,6 +5,9 @@ data:
   - icon: ':warning:'
     path: FPS/compinv.hpp
     title: Compositional Inverse
+  - icon: ':warning:'
+    path: FPS/derivation-comp.hpp
+    title: Derivation Composition
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -60,6 +63,7 @@ data:
   isVerificationFile: false
   path: FPS/powenum.hpp
   requiredBy:
+  - FPS/derivation-comp.hpp
   - FPS/compinv.hpp
   timestamp: '2026-01-30 05:37:33+09:00'
   verificationStatus: LIBRARY_NO_TESTS

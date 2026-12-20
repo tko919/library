@@ -8,10 +8,10 @@ data:
   - icon: ':question:'
     path: Convolution/arbitrary.hpp
     title: Arbitrary Mod Convolution
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Convolution/multivariate.hpp
     title: Multivariate Convolution
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Convolution/multivariatecyclic.hpp
     title: Multivarate Convolution Cyclic
   - icon: ':question:'
@@ -23,7 +23,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Math/binomquery.hpp
     title: Binomial Coefficient for query
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Math/dynamic.hpp
     title: Dynamic Modint
   - icon: ':warning:'
@@ -60,31 +60,31 @@ data:
   - icon: ':heavy_check_mark:'
     path: Verify/LC_discrete_logarithm_mod.test.cpp
     title: Verify/LC_discrete_logarithm_mod.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_exp_of_formal_power_series.test.cpp
     title: Verify/LC_exp_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_inv_of_formal_power_series.test.cpp
     title: Verify/LC_inv_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_kth_term_of_linearly_recurrent_sequence.test.cpp
     title: Verify/LC_kth_term_of_linearly_recurrent_sequence.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_log_of_formal_power_series.test.cpp
     title: Verify/LC_log_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_many_factorials.test.cpp
     title: Verify/LC_many_factorials.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_multipoint_evaluation.test.cpp
     title: Verify/LC_multipoint_evaluation.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_multivariate_convolution.test.cpp
     title: Verify/LC_multivariate_convolution.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_multivariate_convolution_cyclic.test.cpp
     title: Verify/LC_multivariate_convolution_cyclic.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_partition_function.test.cpp
     title: Verify/LC_partition_function.test.cpp
   - icon: ':x:'
@@ -175,51 +175,51 @@ data:
   isVerificationFile: false
   path: Math/fastdiv.hpp
   requiredBy:
-  - Convolution/arbitrary.hpp
   - Convolution/multivariate.hpp
-  - Convolution/multivariatecyclic.hpp
+  - Convolution/arbitrary.hpp
   - Convolution/ntt.hpp
-  - Math/binomquery.hpp
-  - Math/twosquare.hpp
-  - Math/dynamic.hpp
+  - Convolution/multivariatecyclic.hpp
+  - Math/stirlingquery.hpp
   - Math/pisano.hpp
   - Math/bigint.hpp
-  - Math/modfast.hpp
   - Math/primitive.hpp
-  - Math/stirlingquery.hpp
+  - Math/dynamic.hpp
+  - Math/modfast.hpp
+  - Math/binomquery.hpp
+  - Math/twosquare.hpp
   - Algorithm/wildcardpatternmatching.hpp
   timestamp: '2024-12-26 05:48:15+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - Verify/LC_pow_of_formal_power_series.test.cpp
-  - Verify/LC_convolution_mod_2.test.cpp
-  - Verify/LC_inv_of_formal_power_series.test.cpp
-  - Verify/LC_convolution_mod_1000000007.test.cpp
-  - Verify/LC_stirling_number_of_the_first_kind_small_p_large_n.test.cpp
-  - Verify/LC_log_of_formal_power_series.test.cpp
-  - Verify/LC_kth_term_of_linearly_recurrent_sequence.test.cpp
-  - Verify/YUKI_1112.test.cpp
   - Verify/LC_many_factorials.test.cpp
-  - Verify/LC_stirling_number_of_the_second_kind.test.cpp
   - Verify/YUKI_2097.test.cpp
-  - Verify/LC_polynomial_taylor_shift.test.cpp
-  - Verify/LC_exp_of_formal_power_series.test.cpp
   - Verify/LC_partition_function.test.cpp
-  - Verify/LC_multipoint_evaluation.test.cpp
-  - Verify/LC_convolution_mod.test.cpp
-  - Verify/LC_discrete_logarithm_mod.test.cpp
-  - Verify/LC_multivariate_convolution.test.cpp
-  - Verify/LC_sparse_matrix_det.test.cpp
+  - Verify/LC_kth_term_of_linearly_recurrent_sequence.test.cpp
+  - Verify/LC_convolution_mod_1000000007.test.cpp
+  - Verify/YUKI_1112.test.cpp
+  - Verify/LC_polynomial_taylor_shift.test.cpp
   - Verify/LC_polynomial_interpolation.test.cpp
-  - Verify/YUKI_1080.test.cpp
-  - Verify/LC_stirling_number_of_the_second_kind_small_p_large_n.test.cpp
-  - Verify/LC_binomial_coefficient.test.cpp
-  - Verify/LC_bernoulli_number.test.cpp
-  - Verify/LC_product_of_polynomial_sequence.test.cpp
-  - Verify/LC_multivariate_convolution_cyclic.test.cpp
-  - Verify/LC_shift_of_sampling_points_of_polynomial.test.cpp
-  - Verify/YUKI_310.test.cpp
+  - Verify/LC_multivariate_convolution.test.cpp
+  - Verify/LC_log_of_formal_power_series.test.cpp
+  - Verify/LC_discrete_logarithm_mod.test.cpp
   - Verify/LC_stirling_number_of_the_first_kind.test.cpp
+  - Verify/LC_stirling_number_of_the_second_kind.test.cpp
+  - Verify/YUKI_310.test.cpp
+  - Verify/LC_sparse_matrix_det.test.cpp
+  - Verify/LC_stirling_number_of_the_first_kind_small_p_large_n.test.cpp
+  - Verify/LC_multivariate_convolution_cyclic.test.cpp
+  - Verify/LC_inv_of_formal_power_series.test.cpp
+  - Verify/LC_binomial_coefficient.test.cpp
+  - Verify/LC_exp_of_formal_power_series.test.cpp
+  - Verify/LC_convolution_mod.test.cpp
+  - Verify/LC_multipoint_evaluation.test.cpp
+  - Verify/LC_convolution_mod_2.test.cpp
+  - Verify/YUKI_1080.test.cpp
+  - Verify/LC_shift_of_sampling_points_of_polynomial.test.cpp
+  - Verify/LC_stirling_number_of_the_second_kind_small_p_large_n.test.cpp
+  - Verify/LC_product_of_polynomial_sequence.test.cpp
+  - Verify/LC_pow_of_formal_power_series.test.cpp
+  - Verify/LC_bernoulli_number.test.cpp
 documentation_of: Math/fastdiv.hpp
 layout: document
 redirect_from:

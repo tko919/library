@@ -9,25 +9,25 @@ data:
   - icon: ':heavy_check_mark:'
     path: Verify/LC_convolution_mod_2.test.cpp
     title: Verify/LC_convolution_mod_2.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_exp_of_formal_power_series.test.cpp
     title: Verify/LC_exp_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_inv_of_formal_power_series.test.cpp
     title: Verify/LC_inv_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_kth_term_of_linearly_recurrent_sequence.test.cpp
     title: Verify/LC_kth_term_of_linearly_recurrent_sequence.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_log_of_formal_power_series.test.cpp
     title: Verify/LC_log_of_formal_power_series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_many_factorials.test.cpp
     title: Verify/LC_many_factorials.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_multipoint_evaluation.test.cpp
     title: Verify/LC_multipoint_evaluation.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_partition_function.test.cpp
     title: Verify/LC_partition_function.test.cpp
   - icon: ':x:'
@@ -316,24 +316,24 @@ data:
   timestamp: '2026-10-28 08:02:01+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - Verify/LC_pow_of_formal_power_series.test.cpp
-  - Verify/LC_convolution_mod_2.test.cpp
-  - Verify/LC_inv_of_formal_power_series.test.cpp
-  - Verify/LC_log_of_formal_power_series.test.cpp
-  - Verify/LC_kth_term_of_linearly_recurrent_sequence.test.cpp
   - Verify/LC_many_factorials.test.cpp
-  - Verify/LC_stirling_number_of_the_second_kind.test.cpp
   - Verify/YUKI_2097.test.cpp
-  - Verify/LC_polynomial_taylor_shift.test.cpp
-  - Verify/LC_exp_of_formal_power_series.test.cpp
   - Verify/LC_partition_function.test.cpp
-  - Verify/LC_multipoint_evaluation.test.cpp
-  - Verify/LC_sparse_matrix_det.test.cpp
+  - Verify/LC_kth_term_of_linearly_recurrent_sequence.test.cpp
+  - Verify/LC_polynomial_taylor_shift.test.cpp
   - Verify/LC_polynomial_interpolation.test.cpp
-  - Verify/LC_bernoulli_number.test.cpp
-  - Verify/LC_product_of_polynomial_sequence.test.cpp
-  - Verify/LC_shift_of_sampling_points_of_polynomial.test.cpp
+  - Verify/LC_log_of_formal_power_series.test.cpp
   - Verify/LC_stirling_number_of_the_first_kind.test.cpp
+  - Verify/LC_stirling_number_of_the_second_kind.test.cpp
+  - Verify/LC_sparse_matrix_det.test.cpp
+  - Verify/LC_inv_of_formal_power_series.test.cpp
+  - Verify/LC_exp_of_formal_power_series.test.cpp
+  - Verify/LC_multipoint_evaluation.test.cpp
+  - Verify/LC_convolution_mod_2.test.cpp
+  - Verify/LC_shift_of_sampling_points_of_polynomial.test.cpp
+  - Verify/LC_product_of_polynomial_sequence.test.cpp
+  - Verify/LC_pow_of_formal_power_series.test.cpp
+  - Verify/LC_bernoulli_number.test.cpp
 documentation_of: FPS/fps.hpp
 layout: document
 redirect_from:

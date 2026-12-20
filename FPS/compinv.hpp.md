@@ -7,7 +7,10 @@ data:
   - icon: ':question:'
     path: Math/comb.hpp
     title: Combination
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: FPS/derivation-comp.hpp
+    title: Derivation Composition
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -84,7 +87,8 @@ data:
   - Math/comb.hpp
   isVerificationFile: false
   path: FPS/compinv.hpp
-  requiredBy: []
+  requiredBy:
+  - FPS/derivation-comp.hpp
   timestamp: '2026-10-15 23:15:41+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

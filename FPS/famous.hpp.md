@@ -12,7 +12,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Verify/LC_bernoulli_number.test.cpp
     title: Verify/LC_bernoulli_number.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_partition_function.test.cpp
     title: Verify/LC_partition_function.test.cpp
   - icon: ':x:'
@@ -100,10 +100,10 @@ data:
   timestamp: '2026-10-15 23:15:41+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - Verify/LC_stirling_number_of_the_second_kind.test.cpp
   - Verify/LC_partition_function.test.cpp
-  - Verify/LC_bernoulli_number.test.cpp
   - Verify/LC_stirling_number_of_the_first_kind.test.cpp
+  - Verify/LC_stirling_number_of_the_second_kind.test.cpp
+  - Verify/LC_bernoulli_number.test.cpp
 documentation_of: FPS/famous.hpp
 layout: document
 redirect_from:

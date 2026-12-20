@@ -8,11 +8,11 @@ data:
   - icon: ':warning:'
     path: Graph/chromaticpoly.hpp
     title: Chromatic Number
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Math/hafnian.hpp
     title: Hafnian of matrix
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_hafnian_of_matrix.test.cpp
     title: Verify/LC_hafnian_of_matrix.test.cpp
   - icon: ':x:'
@@ -20,7 +20,7 @@ data:
     title: Verify/LC_subset_convolution.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     document_title: Subset Convolution
     links: []
@@ -199,13 +199,13 @@ data:
   isVerificationFile: false
   path: Convolution/subset.hpp
   requiredBy:
-  - Graph/chromaticpoly.hpp
   - Math/hafnian.hpp
+  - Graph/chromaticpoly.hpp
   timestamp: '2026-10-15 23:15:41+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - Verify/LC_subset_convolution.test.cpp
   - Verify/LC_hafnian_of_matrix.test.cpp
+  - Verify/LC_subset_convolution.test.cpp
 documentation_of: Convolution/subset.hpp
 layout: document
 redirect_from:

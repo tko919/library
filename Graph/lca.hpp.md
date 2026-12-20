@@ -9,7 +9,7 @@ data:
     path: Graph/shortestpathremedge.hpp
     title: Undirected Shortest Path (remove one Edge)
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_lca_2.test.cpp
     title: Verify/LC_lca_2.test.cpp
   - icon: ':x:'
@@ -17,7 +17,7 @@ data:
     title: Verify/YUKI_901.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     document_title: Lowest Common Ancestor
     links: []
@@ -74,10 +74,10 @@ data:
   - Graph/auxiliarytree.hpp
   - Graph/shortestpathremedge.hpp
   timestamp: '2025-05-25 16:11:40+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - Verify/LC_lca_2.test.cpp
   - Verify/YUKI_901.test.cpp
+  - Verify/LC_lca_2.test.cpp
 documentation_of: Graph/lca.hpp
 layout: document
 redirect_from:

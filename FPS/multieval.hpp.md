@@ -3,7 +3,7 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_multipoint_evaluation.test.cpp
     title: Verify/LC_multipoint_evaluation.test.cpp
   - icon: ':x:'
@@ -11,7 +11,7 @@ data:
     title: Verify/LC_polynomial_interpolation.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     document_title: Multipoint Evaluation
     links: []
@@ -144,10 +144,10 @@ data:
   path: FPS/multieval.hpp
   requiredBy: []
   timestamp: '2026-10-28 08:02:01+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - Verify/LC_multipoint_evaluation.test.cpp
   - Verify/LC_polynomial_interpolation.test.cpp
+  - Verify/LC_multipoint_evaluation.test.cpp
 documentation_of: FPS/multieval.hpp
 layout: document
 redirect_from:
