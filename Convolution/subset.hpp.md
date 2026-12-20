@@ -204,8 +204,8 @@ data:
   timestamp: '2026-10-15 23:15:41+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - Verify/LC_hafnian_of_matrix.test.cpp
   - Verify/LC_subset_convolution.test.cpp
+  - Verify/LC_hafnian_of_matrix.test.cpp
 documentation_of: Convolution/subset.hpp
 layout: document
 redirect_from:

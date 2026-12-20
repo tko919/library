@@ -6,12 +6,12 @@ data:
     path: Math/prefixbinom.hpp
     title: Prefix Sum of Binomial Coefficient
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_static_range_inversions_query.test.cpp
     title: Verify/LC_static_range_inversions_query.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     _deprecated_at_docs: docs/mo.md
     document_title: Mo's Algorithm
@@ -50,7 +50,7 @@ data:
   requiredBy:
   - Math/prefixbinom.hpp
   timestamp: '2022-12-27 02:24:35+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - Verify/LC_static_range_inversions_query.test.cpp
 documentation_of: Algorithm/mo.hpp

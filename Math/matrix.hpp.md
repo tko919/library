@@ -148,21 +148,21 @@ data:
   isVerificationFile: false
   path: Math/matrix.hpp
   requiredBy:
-  - FPS/p-recursive.hpp
-  - Math/detaplusbx.hpp
-  - Math/pfaffian.hpp
   - Math/pisano.hpp
+  - Math/charpoly.hpp
+  - Math/pfaffian.hpp
   - Math/linearequation.hpp
   - Math/hafnian.hpp
-  - Math/charpoly.hpp
-  - Graph/counteuler.hpp
+  - Math/detaplusbx.hpp
   - Graph/countspanning.hpp
+  - Graph/counteuler.hpp
+  - FPS/p-recursive.hpp
   timestamp: '2026-01-30 05:37:33+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - Verify/LC_hafnian_of_matrix.test.cpp
   - Verify/LC_matrix_product.test.cpp
   - Verify/LC_matrix_det.test.cpp
+  - Verify/LC_hafnian_of_matrix.test.cpp
   - Verify/LC_system_of_linear_equations.test.cpp
 documentation_of: Math/matrix.hpp
 layout: document

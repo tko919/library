@@ -48,16 +48,16 @@ data:
   isVerificationFile: false
   path: DataStructure/unionfind.hpp
   requiredBy:
-  - Graph/euler.hpp
-  - Graph/opttoposort.hpp
-  - Graph/edgecoloring.hpp
   - DataStructure/manhattanmst.hpp
   - DataStructure/rangeparalleluf.hpp
+  - Graph/euler.hpp
+  - Graph/edgecoloring.hpp
+  - Graph/opttoposort.hpp
   timestamp: '2022-01-05 16:50:26+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - Verify/LC_unionfind.test.cpp
   - Verify/LC_manhattanmst.test.cpp
+  - Verify/LC_unionfind.test.cpp
 documentation_of: DataStructure/unionfind.hpp
 layout: document
 redirect_from:

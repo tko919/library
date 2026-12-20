@@ -46,142 +46,220 @@ data:
     \ f;\r\n        }\r\n        return ret;\r\n    }\r\n    vector<int> cut() {\r\
     \n        vector<int> ret(V);\r\n        rep(v, 0, V) if (level[v] < 0) ret[v]\
     \ = 1;\r\n        return ret;\r\n    }\r\n};\r\n\r\n/**\r\n * @brief Maximum Flow\r\
-    \n */\n#line 3 \"Graph/mincostflow.hpp\"\n\r\n// yosupo orz\r\ntemplate <class\
-    \ Cap, class Cost> struct MinCostFlow {\r\n    struct X {\r\n        int from,\
-    \ to;\r\n        Cap lb, ub, flow;\r\n        Cost cost;\r\n    };\r\n    struct\
-    \ Edge {\r\n        int to, rev;\r\n        Cap cap;\r\n        Cost cost;\r\n\
-    \    };\r\n    using P = pair<int, int>;\r\n    int n, m;\r\n    vector<X> es;\r\
-    \n    vector<Cap> exc;\r\n    vector<Cost> dual;\r\n    vector<vector<Edge>> g;\r\
-    \n    Cost MX;\r\n    MinCostFlow(int _n) : n(_n), m(0), exc(n), dual(n), g(n),\
-    \ MX(0) {}\r\n    void add_edge(int from, int to, Cap lb, Cap ub, Cost cost) {\r\
-    \n        m++;\r\n        chmax(MX, cost);\r\n        chmax(MX, -cost);\r\n  \
-    \      es.push_back({from, to, lb, ub, 0, cost});\r\n    }\r\n    void add_excess(int\
-    \ v, Cap c) { exc[v] += c; }\r\n    pair<bool, Cost> run() {\r\n        MaxFlow\
-    \ mf(n + 2);\r\n        int S = n, T = n + 1;\r\n        Cap psum = 0, nsum =\
-    \ 0;\r\n        for (auto &e : es) {\r\n            exc[e.to] += e.lb;\r\n   \
-    \         exc[e.from] -= e.lb;\r\n            mf.add_edge(e.from, e.to, e.ub -\
-    \ e.lb);\r\n        }\r\n        rep(i, 0, n) {\r\n            if (exc[i] > 0)\
-    \ {\r\n                psum += exc[i];\r\n                mf.add_edge(S, i, exc[i]);\r\
-    \n            }\r\n            if (exc[i] < 0) {\r\n                nsum += -exc[i];\r\
-    \n                mf.add_edge(i, T, -exc[i]);\r\n            }\r\n        }\r\n\
-    \r\n        if (psum != nsum or mf.run(S, T) != psum)\r\n            return {false,\
-    \ 0};\r\n\r\n        using P = pair<int, int>;\r\n        vector<P> pos;\r\n \
-    \       rep(i, 0, m) {\r\n            auto e = mf.get_edge(i);\r\n           \
-    \ Cost cost = es[i].cost * n;\r\n            int fid = SZ(g[e.from]), tid = SZ(g[e.to]);\r\
-    \n            if (e.from == e.to)\r\n                tid++;\r\n            pos.push_back({e.from,\
-    \ fid});\r\n            g[e.from].push_back({e.to, tid, e.cap, cost});\r\n   \
-    \         g[e.to].push_back({e.from, fid, e.recap, -cost});\r\n        }\r\n\r\
-    \n        // solve\r\n        Cost eps = MX * n + 1;\r\n        while (eps > 1)\
-    \ {\r\n            eps = max<Cost>(eps >> 2, 1);\r\n            refine(eps);\r\
-    \n        }\r\n\r\n        Cost ret = 0;\r\n        rep(i, 0, m) {\r\n       \
-    \     auto [from, fid] = pos[i];\r\n            es[i].flow = es[i].ub - g[from][fid].cap;\r\
-    \n            ret += es[i].flow * es[i].cost;\r\n        }\r\n        dual.assign(n,\
-    \ 0);\r\n        for (;;) {\r\n            bool upd = 0;\r\n            rep(i,\
-    \ 0, n) {\r\n                for (auto &e : g[i])\r\n                    if (e.cap)\
-    \ {\r\n                        auto cost = dual[i] + e.cost / n;\r\n         \
-    \               if (chmin(dual[e.to], cost)) {\r\n                           \
-    \ upd = 1;\r\n                        }\r\n                    }\r\n         \
-    \   }\r\n            if (!upd)\r\n                break;\r\n        }\r\n    \
-    \    return {true, ret};\r\n    }\r\n    Cap get_flow(int i) const { return es[i].flow;\
-    \ }\r\n\r\n  private:\r\n    void refine(Cost &eps) {\r\n        exc.assign(n,\
-    \ 0);\r\n        vector<int> used(n);\r\n        queue<int> que;\r\n        vector<int>\
-    \ iter(n);\r\n\r\n        auto cost = [&](int from, const Edge &e) {\r\n     \
-    \       return e.cost + dual[from] - dual[e.to];\r\n        };\r\n        auto\
-    \ push = [&](int from, Edge &e, Cap cap) {\r\n            exc[from] -= cap;\r\n\
-    \            exc[e.to] += cap;\r\n            g[e.to][e.rev].cap += cap;\r\n \
-    \           e.cap -= cap;\r\n        };\r\n        auto relabel = [&](int v) {\r\
-    \n            iter[v] = 0;\r\n            Cost down = MX * (n + 1);\r\n      \
-    \      for (auto &e : g[v])\r\n                if (e.cap) {\r\n              \
-    \      chmin(down, eps + cost(v, e));\r\n                }\r\n            dual[v]\
-    \ -= down;\r\n            que.push(v);\r\n            used[v] = 1;\r\n       \
-    \ };\r\n\r\n        rep(i, 0, n) {\r\n            for (auto &e : g[i])\r\n   \
-    \             if (e.cap and cost(i, e) < 0) {\r\n                    push(i, e,\
-    \ e.cap);\r\n                }\r\n        }\r\n        rep(i, 0, n) if (exc[i]\
-    \ > 0) {\r\n            used[i] = 1;\r\n            que.push(i);\r\n        }\r\
-    \n        while (!que.empty()) {\r\n            auto v = que.front();\r\n    \
-    \        que.pop();\r\n            used[v] = 0;\r\n            for (int &i = iter[v];\
-    \ i < SZ(g[v]); i++) {\r\n                auto &e = g[v][i];\r\n             \
-    \   if (e.cap and cost(v, e) < 0) {\r\n                    push(v, e, min(exc[v],\
-    \ e.cap));\r\n                    if (!used[e.to] and exc[e.to] > 0) {\r\n   \
-    \                     used[e.to] = 1;\r\n                        que.push(e.to);\r\
-    \n                    }\r\n                    if (exc[v] == 0)\r\n          \
-    \              break;\r\n                }\r\n            }\r\n            if\
-    \ (exc[v] > 0) {\r\n                relabel(v);\r\n            }\r\n        }\r\
-    \n        eps = 0;\r\n        rep(i, 0, n) {\r\n            for (auto &e : g[i])\r\
-    \n                if (e.cap) {\r\n                    chmax(eps, -cost(i, e));\r\
-    \n                }\r\n        }\r\n    }\r\n};\r\n\r\n/**\r\n * @brief Minimum\
-    \ Cost b-flow\r\n */\n"
-  code: "#pragma once\r\n#include \"Graph/maxflow.hpp\"\r\n\r\n// yosupo orz\r\ntemplate\
-    \ <class Cap, class Cost> struct MinCostFlow {\r\n    struct X {\r\n        int\
-    \ from, to;\r\n        Cap lb, ub, flow;\r\n        Cost cost;\r\n    };\r\n \
-    \   struct Edge {\r\n        int to, rev;\r\n        Cap cap;\r\n        Cost\
-    \ cost;\r\n    };\r\n    using P = pair<int, int>;\r\n    int n, m;\r\n    vector<X>\
-    \ es;\r\n    vector<Cap> exc;\r\n    vector<Cost> dual;\r\n    vector<vector<Edge>>\
-    \ g;\r\n    Cost MX;\r\n    MinCostFlow(int _n) : n(_n), m(0), exc(n), dual(n),\
-    \ g(n), MX(0) {}\r\n    void add_edge(int from, int to, Cap lb, Cap ub, Cost cost)\
-    \ {\r\n        m++;\r\n        chmax(MX, cost);\r\n        chmax(MX, -cost);\r\
-    \n        es.push_back({from, to, lb, ub, 0, cost});\r\n    }\r\n    void add_excess(int\
-    \ v, Cap c) { exc[v] += c; }\r\n    pair<bool, Cost> run() {\r\n        MaxFlow\
-    \ mf(n + 2);\r\n        int S = n, T = n + 1;\r\n        Cap psum = 0, nsum =\
-    \ 0;\r\n        for (auto &e : es) {\r\n            exc[e.to] += e.lb;\r\n   \
-    \         exc[e.from] -= e.lb;\r\n            mf.add_edge(e.from, e.to, e.ub -\
-    \ e.lb);\r\n        }\r\n        rep(i, 0, n) {\r\n            if (exc[i] > 0)\
-    \ {\r\n                psum += exc[i];\r\n                mf.add_edge(S, i, exc[i]);\r\
-    \n            }\r\n            if (exc[i] < 0) {\r\n                nsum += -exc[i];\r\
-    \n                mf.add_edge(i, T, -exc[i]);\r\n            }\r\n        }\r\n\
-    \r\n        if (psum != nsum or mf.run(S, T) != psum)\r\n            return {false,\
-    \ 0};\r\n\r\n        using P = pair<int, int>;\r\n        vector<P> pos;\r\n \
-    \       rep(i, 0, m) {\r\n            auto e = mf.get_edge(i);\r\n           \
-    \ Cost cost = es[i].cost * n;\r\n            int fid = SZ(g[e.from]), tid = SZ(g[e.to]);\r\
-    \n            if (e.from == e.to)\r\n                tid++;\r\n            pos.push_back({e.from,\
-    \ fid});\r\n            g[e.from].push_back({e.to, tid, e.cap, cost});\r\n   \
-    \         g[e.to].push_back({e.from, fid, e.recap, -cost});\r\n        }\r\n\r\
-    \n        // solve\r\n        Cost eps = MX * n + 1;\r\n        while (eps > 1)\
-    \ {\r\n            eps = max<Cost>(eps >> 2, 1);\r\n            refine(eps);\r\
-    \n        }\r\n\r\n        Cost ret = 0;\r\n        rep(i, 0, m) {\r\n       \
-    \     auto [from, fid] = pos[i];\r\n            es[i].flow = es[i].ub - g[from][fid].cap;\r\
-    \n            ret += es[i].flow * es[i].cost;\r\n        }\r\n        dual.assign(n,\
-    \ 0);\r\n        for (;;) {\r\n            bool upd = 0;\r\n            rep(i,\
-    \ 0, n) {\r\n                for (auto &e : g[i])\r\n                    if (e.cap)\
-    \ {\r\n                        auto cost = dual[i] + e.cost / n;\r\n         \
-    \               if (chmin(dual[e.to], cost)) {\r\n                           \
-    \ upd = 1;\r\n                        }\r\n                    }\r\n         \
-    \   }\r\n            if (!upd)\r\n                break;\r\n        }\r\n    \
-    \    return {true, ret};\r\n    }\r\n    Cap get_flow(int i) const { return es[i].flow;\
-    \ }\r\n\r\n  private:\r\n    void refine(Cost &eps) {\r\n        exc.assign(n,\
-    \ 0);\r\n        vector<int> used(n);\r\n        queue<int> que;\r\n        vector<int>\
-    \ iter(n);\r\n\r\n        auto cost = [&](int from, const Edge &e) {\r\n     \
-    \       return e.cost + dual[from] - dual[e.to];\r\n        };\r\n        auto\
-    \ push = [&](int from, Edge &e, Cap cap) {\r\n            exc[from] -= cap;\r\n\
-    \            exc[e.to] += cap;\r\n            g[e.to][e.rev].cap += cap;\r\n \
-    \           e.cap -= cap;\r\n        };\r\n        auto relabel = [&](int v) {\r\
-    \n            iter[v] = 0;\r\n            Cost down = MX * (n + 1);\r\n      \
-    \      for (auto &e : g[v])\r\n                if (e.cap) {\r\n              \
-    \      chmin(down, eps + cost(v, e));\r\n                }\r\n            dual[v]\
-    \ -= down;\r\n            que.push(v);\r\n            used[v] = 1;\r\n       \
-    \ };\r\n\r\n        rep(i, 0, n) {\r\n            for (auto &e : g[i])\r\n   \
-    \             if (e.cap and cost(i, e) < 0) {\r\n                    push(i, e,\
-    \ e.cap);\r\n                }\r\n        }\r\n        rep(i, 0, n) if (exc[i]\
-    \ > 0) {\r\n            used[i] = 1;\r\n            que.push(i);\r\n        }\r\
-    \n        while (!que.empty()) {\r\n            auto v = que.front();\r\n    \
-    \        que.pop();\r\n            used[v] = 0;\r\n            for (int &i = iter[v];\
-    \ i < SZ(g[v]); i++) {\r\n                auto &e = g[v][i];\r\n             \
-    \   if (e.cap and cost(v, e) < 0) {\r\n                    push(v, e, min(exc[v],\
-    \ e.cap));\r\n                    if (!used[e.to] and exc[e.to] > 0) {\r\n   \
-    \                     used[e.to] = 1;\r\n                        que.push(e.to);\r\
-    \n                    }\r\n                    if (exc[v] == 0)\r\n          \
-    \              break;\r\n                }\r\n            }\r\n            if\
-    \ (exc[v] > 0) {\r\n                relabel(v);\r\n            }\r\n        }\r\
-    \n        eps = 0;\r\n        rep(i, 0, n) {\r\n            for (auto &e : g[i])\r\
-    \n                if (e.cap) {\r\n                    chmax(eps, -cost(i, e));\r\
-    \n                }\r\n        }\r\n    }\r\n};\r\n\r\n/**\r\n * @brief Minimum\
-    \ Cost b-flow\r\n */"
+    \n */\n#line 3 \"Graph/mincostflow.hpp\"\n\n// yosupo orz\ntemplate <class Cap,\
+    \ class Cost> struct MinCostFlow {\n    struct X {\n        int from, to;\n  \
+    \      Cap lb, ub, flow;\n        Cost cost;\n    };\n    struct Edge {\n    \
+    \    int to, rev;\n        Cap cap;\n        Cost cost;\n    };\n    using P =\
+    \ pair<int, int>;\n    int n, m;\n    vector<X> es;\n    vector<Cap> exc;\n  \
+    \  vector<Cost> dual;\n    vector<vector<Edge>> g;\n    Cost MX;\n    MinCostFlow(int\
+    \ _n) : n(_n), m(0), exc(n), dual(n), g(n), MX(0) {}\n    void add_edge(int from,\
+    \ int to, Cap lb, Cap ub, Cost cost) {\n        m++;\n        chmax(MX, cost);\n\
+    \        chmax(MX, -cost);\n        es.push_back({from, to, lb, ub, 0, cost});\n\
+    \    }\n    void add_excess(int v, Cap c) {\n        exc[v] += c;\n    }\n   \
+    \ pair<bool, Cost> run() {\n        vector<P> pos;\n        return solve(pos);\n\
+    \    }\n\n    // Returns (additional s-to-t flow, minimum total cost), starting\
+    \ at flow 0.\n    // An infeasible base b-flow gives an empty vector. Each call\
+    \ starts afresh.\n    // get_flow() and dual describe the solution at the last\
+    \ returned point.\n    vector<pair<Cap, Cost>> min_cost_slope(\n        int s,\
+    \ int t, Cap limit = numeric_limits<Cap>::max()) {\n        assert(0 <= s && s\
+    \ < n && 0 <= t && t < n && s != t);\n        assert(limit >= 0);\n        vector<P>\
+    \ pos;\n        auto [ok, cost] = solve(pos);\n        if (!ok)\n            return\
+    \ {};\n\n        vector<pair<Cap, Cost>> slope{{0, cost}};\n        Cap flow =\
+    \ 0;\n        Cost previous_marginal = 0;\n        vector<Cost> dist(n);\n   \
+    \     vector<char> reached(n);\n        vector<P> parent(n);\n        using State\
+    \ = pair<Cost, int>;\n        while (flow < limit) {\n            fill(reached.begin(),\
+    \ reached.end(), false);\n            priority_queue<State, vector<State>, greater<State>>\
+    \ que;\n            reached[s] = true;\n            dist[s] = 0;\n           \
+    \ que.emplace(0, s);\n            while (!que.empty()) {\n                auto\
+    \ [d, v] = que.top();\n                que.pop();\n                if (d != dist[v])\n\
+    \                    continue;\n                if (v == t)\n                \
+    \    break;\n                rep(i, 0, SZ(g[v])) {\n                    const\
+    \ auto &e = g[v][i];\n                    if (!e.cap)\n                      \
+    \  continue;\n                    const Cost next = d + (e.cost / n + dual[v]\
+    \ - dual[e.to]);\n                    if (!reached[e.to] || next < dist[e.to])\
+    \ {\n                        reached[e.to] = true;\n                        dist[e.to]\
+    \ = next;\n                        parent[e.to] = {v, i};\n                  \
+    \      que.emplace(next, e.to);\n                    }\n                }\n  \
+    \          }\n            if (!reached[t])\n                break;\n\n       \
+    \     // Capping the distance at dist[t] preserves feasible potentials\n     \
+    \       // even for vertices that were unreachable or not yet settled.\n     \
+    \       rep(v, 0, n) {\n                if (reached[v] && dist[v] < dist[t])\n\
+    \                    dual[v] += dist[v] - dist[t];\n            }\n          \
+    \  const Cost marginal = dual[t] - dual[s];\n            Cap amount = limit -\
+    \ flow;\n            for (int v = t; v != s;) {\n                auto [u, i] =\
+    \ parent[v];\n                chmin(amount, g[u][i].cap);\n                v =\
+    \ u;\n            }\n            for (int v = t; v != s;) {\n                auto\
+    \ [u, i] = parent[v];\n                auto &e = g[u][i];\n                e.cap\
+    \ -= amount;\n                g[v][e.rev].cap += amount;\n                v =\
+    \ u;\n            }\n            if (flow != 0 && marginal == previous_marginal)\n\
+    \                slope.pop_back();\n            flow += amount;\n            cost\
+    \ += Cost(amount) * marginal;\n            slope.emplace_back(flow, cost);\n \
+    \           previous_marginal = marginal;\n        }\n        rep(i, 0, m) {\n\
+    \            auto [from, fid] = pos[i];\n            es[i].flow = es[i].ub - g[from][fid].cap;\n\
+    \        }\n        return slope;\n    }\n\n    Cap get_flow(int i) const {\n\
+    \        return es[i].flow;\n    }\n\n  private:\n    pair<bool, Cost> solve(vector<P>\
+    \ &pos) {\n        g.assign(n, {});\n        dual.assign(n, 0);\n        vector<Cap>\
+    \ balance = exc;\n        MaxFlow mf(n + 2);\n        int S = n, T = n + 1;\n\
+    \        Cap psum = 0, nsum = 0;\n        for (auto &e : es) {\n            balance[e.to]\
+    \ += e.lb;\n            balance[e.from] -= e.lb;\n            mf.add_edge(e.from,\
+    \ e.to, e.ub - e.lb);\n        }\n        rep(i, 0, n) {\n            if (balance[i]\
+    \ > 0) {\n                psum += balance[i];\n                mf.add_edge(S,\
+    \ i, balance[i]);\n            }\n            if (balance[i] < 0) {\n        \
+    \        nsum += -balance[i];\n                mf.add_edge(i, T, -balance[i]);\n\
+    \            }\n        }\n\n        if (psum != nsum or mf.run(S, T) != psum)\n\
+    \            return {false, 0};\n\n        pos.reserve(m);\n        rep(i, 0,\
+    \ m) {\n            auto e = mf.get_edge(i);\n            Cost cost = es[i].cost\
+    \ * n;\n            int fid = SZ(g[e.from]), tid = SZ(g[e.to]);\n            if\
+    \ (e.from == e.to)\n                tid++;\n            pos.push_back({e.from,\
+    \ fid});\n            g[e.from].push_back({e.to, tid, e.cap, cost});\n       \
+    \     g[e.to].push_back({e.from, fid, e.recap, -cost});\n        }\n\n       \
+    \ // solve\n        Cost eps = MX * n + 1;\n        while (eps > 1) {\n      \
+    \      eps = max<Cost>(eps >> 2, 1);\n            refine(eps);\n        }\n\n\
+    \        Cost ret = 0;\n        rep(i, 0, m) {\n            auto [from, fid] =\
+    \ pos[i];\n            es[i].flow = es[i].ub - g[from][fid].cap;\n           \
+    \ ret += es[i].flow * es[i].cost;\n        }\n        dual.assign(n, 0);\n   \
+    \     for (;;) {\n            bool upd = 0;\n            rep(i, 0, n) {\n    \
+    \            for (auto &e : g[i])\n                    if (e.cap) {\n        \
+    \                auto cost = dual[i] + e.cost / n;\n                        if\
+    \ (chmin(dual[e.to], cost)) {\n                            upd = 1;\n        \
+    \                }\n                    }\n            }\n            if (!upd)\n\
+    \                break;\n        }\n        return {true, ret};\n    }\n    void\
+    \ refine(Cost &eps) {\n        vector<Cap> excess(n);\n        vector<int> used(n);\n\
+    \        queue<int> que;\n        vector<int> iter(n);\n\n        auto cost =\
+    \ [&](int from, const Edge &e) {\n            return e.cost + dual[from] - dual[e.to];\n\
+    \        };\n        auto push = [&](int from, Edge &e, Cap cap) {\n         \
+    \   excess[from] -= cap;\n            excess[e.to] += cap;\n            g[e.to][e.rev].cap\
+    \ += cap;\n            e.cap -= cap;\n        };\n        auto relabel = [&](int\
+    \ v) {\n            iter[v] = 0;\n            Cost down = MX * (n + 1);\n    \
+    \        for (auto &e : g[v])\n                if (e.cap) {\n                \
+    \    chmin(down, eps + cost(v, e));\n                }\n            dual[v] -=\
+    \ down;\n            que.push(v);\n            used[v] = 1;\n        };\n\n  \
+    \      rep(i, 0, n) {\n            for (auto &e : g[i])\n                if (e.cap\
+    \ and cost(i, e) < 0) {\n                    push(i, e, e.cap);\n            \
+    \    }\n        }\n        rep(i, 0, n) if (excess[i] > 0) {\n            used[i]\
+    \ = 1;\n            que.push(i);\n        }\n        while (!que.empty()) {\n\
+    \            auto v = que.front();\n            que.pop();\n            used[v]\
+    \ = 0;\n            for (int &i = iter[v]; i < SZ(g[v]); i++) {\n            \
+    \    auto &e = g[v][i];\n                if (e.cap and cost(v, e) < 0) {\n   \
+    \                 push(v, e, min(excess[v], e.cap));\n                    if (!used[e.to]\
+    \ and excess[e.to] > 0) {\n                        used[e.to] = 1;\n         \
+    \               que.push(e.to);\n                    }\n                    if\
+    \ (excess[v] == 0)\n                        break;\n                }\n      \
+    \      }\n            if (excess[v] > 0) {\n                relabel(v);\n    \
+    \        }\n        }\n        eps = 0;\n        rep(i, 0, n) {\n            for\
+    \ (auto &e : g[i])\n                if (e.cap) {\n                    chmax(eps,\
+    \ -cost(i, e));\n                }\n        }\n    }\n};\n\n/**\n * @brief Minimum\
+    \ Cost b-flow\n */\n"
+  code: "#pragma once\n#include \"Graph/maxflow.hpp\"\n\n// yosupo orz\ntemplate <class\
+    \ Cap, class Cost> struct MinCostFlow {\n    struct X {\n        int from, to;\n\
+    \        Cap lb, ub, flow;\n        Cost cost;\n    };\n    struct Edge {\n  \
+    \      int to, rev;\n        Cap cap;\n        Cost cost;\n    };\n    using P\
+    \ = pair<int, int>;\n    int n, m;\n    vector<X> es;\n    vector<Cap> exc;\n\
+    \    vector<Cost> dual;\n    vector<vector<Edge>> g;\n    Cost MX;\n    MinCostFlow(int\
+    \ _n) : n(_n), m(0), exc(n), dual(n), g(n), MX(0) {}\n    void add_edge(int from,\
+    \ int to, Cap lb, Cap ub, Cost cost) {\n        m++;\n        chmax(MX, cost);\n\
+    \        chmax(MX, -cost);\n        es.push_back({from, to, lb, ub, 0, cost});\n\
+    \    }\n    void add_excess(int v, Cap c) {\n        exc[v] += c;\n    }\n   \
+    \ pair<bool, Cost> run() {\n        vector<P> pos;\n        return solve(pos);\n\
+    \    }\n\n    // Returns (additional s-to-t flow, minimum total cost), starting\
+    \ at flow 0.\n    // An infeasible base b-flow gives an empty vector. Each call\
+    \ starts afresh.\n    // get_flow() and dual describe the solution at the last\
+    \ returned point.\n    vector<pair<Cap, Cost>> min_cost_slope(\n        int s,\
+    \ int t, Cap limit = numeric_limits<Cap>::max()) {\n        assert(0 <= s && s\
+    \ < n && 0 <= t && t < n && s != t);\n        assert(limit >= 0);\n        vector<P>\
+    \ pos;\n        auto [ok, cost] = solve(pos);\n        if (!ok)\n            return\
+    \ {};\n\n        vector<pair<Cap, Cost>> slope{{0, cost}};\n        Cap flow =\
+    \ 0;\n        Cost previous_marginal = 0;\n        vector<Cost> dist(n);\n   \
+    \     vector<char> reached(n);\n        vector<P> parent(n);\n        using State\
+    \ = pair<Cost, int>;\n        while (flow < limit) {\n            fill(reached.begin(),\
+    \ reached.end(), false);\n            priority_queue<State, vector<State>, greater<State>>\
+    \ que;\n            reached[s] = true;\n            dist[s] = 0;\n           \
+    \ que.emplace(0, s);\n            while (!que.empty()) {\n                auto\
+    \ [d, v] = que.top();\n                que.pop();\n                if (d != dist[v])\n\
+    \                    continue;\n                if (v == t)\n                \
+    \    break;\n                rep(i, 0, SZ(g[v])) {\n                    const\
+    \ auto &e = g[v][i];\n                    if (!e.cap)\n                      \
+    \  continue;\n                    const Cost next = d + (e.cost / n + dual[v]\
+    \ - dual[e.to]);\n                    if (!reached[e.to] || next < dist[e.to])\
+    \ {\n                        reached[e.to] = true;\n                        dist[e.to]\
+    \ = next;\n                        parent[e.to] = {v, i};\n                  \
+    \      que.emplace(next, e.to);\n                    }\n                }\n  \
+    \          }\n            if (!reached[t])\n                break;\n\n       \
+    \     // Capping the distance at dist[t] preserves feasible potentials\n     \
+    \       // even for vertices that were unreachable or not yet settled.\n     \
+    \       rep(v, 0, n) {\n                if (reached[v] && dist[v] < dist[t])\n\
+    \                    dual[v] += dist[v] - dist[t];\n            }\n          \
+    \  const Cost marginal = dual[t] - dual[s];\n            Cap amount = limit -\
+    \ flow;\n            for (int v = t; v != s;) {\n                auto [u, i] =\
+    \ parent[v];\n                chmin(amount, g[u][i].cap);\n                v =\
+    \ u;\n            }\n            for (int v = t; v != s;) {\n                auto\
+    \ [u, i] = parent[v];\n                auto &e = g[u][i];\n                e.cap\
+    \ -= amount;\n                g[v][e.rev].cap += amount;\n                v =\
+    \ u;\n            }\n            if (flow != 0 && marginal == previous_marginal)\n\
+    \                slope.pop_back();\n            flow += amount;\n            cost\
+    \ += Cost(amount) * marginal;\n            slope.emplace_back(flow, cost);\n \
+    \           previous_marginal = marginal;\n        }\n        rep(i, 0, m) {\n\
+    \            auto [from, fid] = pos[i];\n            es[i].flow = es[i].ub - g[from][fid].cap;\n\
+    \        }\n        return slope;\n    }\n\n    Cap get_flow(int i) const {\n\
+    \        return es[i].flow;\n    }\n\n  private:\n    pair<bool, Cost> solve(vector<P>\
+    \ &pos) {\n        g.assign(n, {});\n        dual.assign(n, 0);\n        vector<Cap>\
+    \ balance = exc;\n        MaxFlow mf(n + 2);\n        int S = n, T = n + 1;\n\
+    \        Cap psum = 0, nsum = 0;\n        for (auto &e : es) {\n            balance[e.to]\
+    \ += e.lb;\n            balance[e.from] -= e.lb;\n            mf.add_edge(e.from,\
+    \ e.to, e.ub - e.lb);\n        }\n        rep(i, 0, n) {\n            if (balance[i]\
+    \ > 0) {\n                psum += balance[i];\n                mf.add_edge(S,\
+    \ i, balance[i]);\n            }\n            if (balance[i] < 0) {\n        \
+    \        nsum += -balance[i];\n                mf.add_edge(i, T, -balance[i]);\n\
+    \            }\n        }\n\n        if (psum != nsum or mf.run(S, T) != psum)\n\
+    \            return {false, 0};\n\n        pos.reserve(m);\n        rep(i, 0,\
+    \ m) {\n            auto e = mf.get_edge(i);\n            Cost cost = es[i].cost\
+    \ * n;\n            int fid = SZ(g[e.from]), tid = SZ(g[e.to]);\n            if\
+    \ (e.from == e.to)\n                tid++;\n            pos.push_back({e.from,\
+    \ fid});\n            g[e.from].push_back({e.to, tid, e.cap, cost});\n       \
+    \     g[e.to].push_back({e.from, fid, e.recap, -cost});\n        }\n\n       \
+    \ // solve\n        Cost eps = MX * n + 1;\n        while (eps > 1) {\n      \
+    \      eps = max<Cost>(eps >> 2, 1);\n            refine(eps);\n        }\n\n\
+    \        Cost ret = 0;\n        rep(i, 0, m) {\n            auto [from, fid] =\
+    \ pos[i];\n            es[i].flow = es[i].ub - g[from][fid].cap;\n           \
+    \ ret += es[i].flow * es[i].cost;\n        }\n        dual.assign(n, 0);\n   \
+    \     for (;;) {\n            bool upd = 0;\n            rep(i, 0, n) {\n    \
+    \            for (auto &e : g[i])\n                    if (e.cap) {\n        \
+    \                auto cost = dual[i] + e.cost / n;\n                        if\
+    \ (chmin(dual[e.to], cost)) {\n                            upd = 1;\n        \
+    \                }\n                    }\n            }\n            if (!upd)\n\
+    \                break;\n        }\n        return {true, ret};\n    }\n    void\
+    \ refine(Cost &eps) {\n        vector<Cap> excess(n);\n        vector<int> used(n);\n\
+    \        queue<int> que;\n        vector<int> iter(n);\n\n        auto cost =\
+    \ [&](int from, const Edge &e) {\n            return e.cost + dual[from] - dual[e.to];\n\
+    \        };\n        auto push = [&](int from, Edge &e, Cap cap) {\n         \
+    \   excess[from] -= cap;\n            excess[e.to] += cap;\n            g[e.to][e.rev].cap\
+    \ += cap;\n            e.cap -= cap;\n        };\n        auto relabel = [&](int\
+    \ v) {\n            iter[v] = 0;\n            Cost down = MX * (n + 1);\n    \
+    \        for (auto &e : g[v])\n                if (e.cap) {\n                \
+    \    chmin(down, eps + cost(v, e));\n                }\n            dual[v] -=\
+    \ down;\n            que.push(v);\n            used[v] = 1;\n        };\n\n  \
+    \      rep(i, 0, n) {\n            for (auto &e : g[i])\n                if (e.cap\
+    \ and cost(i, e) < 0) {\n                    push(i, e, e.cap);\n            \
+    \    }\n        }\n        rep(i, 0, n) if (excess[i] > 0) {\n            used[i]\
+    \ = 1;\n            que.push(i);\n        }\n        while (!que.empty()) {\n\
+    \            auto v = que.front();\n            que.pop();\n            used[v]\
+    \ = 0;\n            for (int &i = iter[v]; i < SZ(g[v]); i++) {\n            \
+    \    auto &e = g[v][i];\n                if (e.cap and cost(v, e) < 0) {\n   \
+    \                 push(v, e, min(excess[v], e.cap));\n                    if (!used[e.to]\
+    \ and excess[e.to] > 0) {\n                        used[e.to] = 1;\n         \
+    \               que.push(e.to);\n                    }\n                    if\
+    \ (excess[v] == 0)\n                        break;\n                }\n      \
+    \      }\n            if (excess[v] > 0) {\n                relabel(v);\n    \
+    \        }\n        }\n        eps = 0;\n        rep(i, 0, n) {\n            for\
+    \ (auto &e : g[i])\n                if (e.cap) {\n                    chmax(eps,\
+    \ -cost(i, e));\n                }\n        }\n    }\n};\n\n/**\n * @brief Minimum\
+    \ Cost b-flow\n */\n"
   dependsOn:
   - Graph/maxflow.hpp
   isVerificationFile: false
   path: Graph/mincostflow.hpp
   requiredBy: []
-  timestamp: '2024-04-29 14:20:00+09:00'
+  timestamp: '2026-12-20 20:48:07+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - Verify/LC_min_cost_b_flow.test.cpp

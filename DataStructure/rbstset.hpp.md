@@ -6,12 +6,12 @@ data:
     path: DataStructure/pointsetrangefreq.hpp
     title: Point Set Range Frequency
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_predecessor_problem.test.cpp
     title: Verify/LC_predecessor_problem.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: Randomized Binary Search Tree (set)
     links: []
@@ -156,7 +156,7 @@ data:
   requiredBy:
   - DataStructure/pointsetrangefreq.hpp
   timestamp: '2026-10-15 23:15:41+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - Verify/LC_predecessor_problem.test.cpp
 documentation_of: DataStructure/rbstset.hpp
