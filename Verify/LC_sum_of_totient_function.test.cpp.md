@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: Math/comb.hpp
     title: Combination
-  - icon: ':x:'
+  - icon: ':question:'
     path: Math/dirichlet.hpp
     title: Dirichlet series
   - icon: ':question:'

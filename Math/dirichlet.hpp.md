@@ -2,11 +2,11 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Math/multiplicative2.hpp
     title: Multiplicative Sum $O(n^{2/3}(\log n)^{-1})$
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Verify/LC_sum_of_multiplicative_function.test.cpp
     title: Verify/LC_sum_of_multiplicative_function.test.cpp
   - icon: ':x:'
@@ -14,7 +14,7 @@ data:
     title: Verify/LC_sum_of_totient_function.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     document_title: Dirichlet series
     links: []
@@ -126,7 +126,7 @@ data:
   requiredBy:
   - Math/multiplicative2.hpp
   timestamp: '2026-10-28 08:02:01+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - Verify/LC_sum_of_multiplicative_function.test.cpp
   - Verify/LC_sum_of_totient_function.test.cpp
